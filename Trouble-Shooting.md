@@ -1,11 +1,19 @@
 ### 账户信息查询请求体中FIX tag 1 的值如何获得?(举例都为JAVA 代码)
+
 步骤1：定义一个以毫秒为单位的当前时间的时间戳（tonce）
+
 步骤2：定义一个字符串“method=getForwardsAccountInfo&params=”
+
 步骤3：将时间戳，访问密匙 (Access Key)和定义的字符串按照先后顺序拼接起来成一个新的字符串（params）
+
 步骤4：将拼接起来的字符串与秘密秘钥通过HMAC 生成哈希签名, 使用 sha1 作为哈希算法.(hash)
+
 步骤5：将哈希过的字符串与访问秘钥链接。(userpass)
+
 步骤6：将链接后的的字符串转换成64位的数据，前面加上Basic组成新的字符串。(basicAuth)
+
 步骤7：Tag 8000 的值就是字符串 “时间戳（tonce）：64为的字符串(basicAuth)”
+
 
 ##### JAVA 示例代码： 
 
